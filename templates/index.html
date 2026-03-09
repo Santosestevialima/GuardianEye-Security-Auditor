@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianEye</title>
+</head>
+<body>
+    <h1>GuardianEye Web Scanner</h1>
+    <p>Página carregou com sucesso.</p>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Digite a URL do site">
+        <button type="submit">Escanear</button>
+    </form>
+
+    {% if url %}
+        <p><strong>URL analisada:</strong> {{ url }}</p>
+    {% endif %}
+
+    {% if resultados %}
+        <h2>Resultados</h2>
+        <ul>
+            {% for resultado in resultados %}
+                <li>{{ resultado }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
